@@ -259,3 +259,63 @@ Cloud Computing and Information Systems
 Bahrain Polytechnic
 
 Academic Year: 2026–2027
+
+
+## 20. Local Testing and Validation
+
+The deployment code and saved model artifacts were tested locally using Python 3.11.7 to verify input validation, model loading, preprocessing, and prediction functionality.
+
+### Unit Testing
+
+Five automated unit tests were implemented in `deployment/test_inference.py` using the Python unittest framework.
+
+To reproduce the tests:
+
+```bash
+cd deployment
+py -3.11 -m pip install -r requirements.txt
+py -3.11 -m unittest test_inference.py -v
+```
+
+| Test Case | Result |
+|---|---|
+| Valid input | Passed |
+| Missing required field | Passed |
+| Unsupported machine type | Passed |
+| Non-numeric value | Passed |
+| Non-finite value | Passed |
+
+All five unit tests passed successfully with no errors or failures.
+
+![Unit Testing Results](images/unit_test_results.png)
+
+### Model and Preprocessor Loading
+
+The saved XGBoost model and preprocessing pipeline were successfully loaded using Joblib.
+
+- Model: XGBClassifier
+- Preprocessor: ColumnTransformer
+- Model file verification: Successful
+- Preprocessor file verification: Successful
+
+![Model and Preprocessor Loading](images/model_loading_test.png)
+
+### Local Prediction Testing
+
+The saved model and preprocessing pipeline were tested using machine operating data to verify that both prediction classes could be produced.
+
+#### Class 0 - No Machine Failure
+
+The model successfully returned prediction class 0, indicating no predicted machine failure for the selected input.
+
+![Class 0 Prediction](images/local_prediction_class0.png)
+
+#### Class 1 - Machine Failure
+
+A machine failure record from the original dataset was selected for testing. The model returned prediction class 1, matching the actual class.
+
+![Class 1 Prediction](images/local_prediction_class1.png)
+
+### Testing Summary
+
+All five input validation tests passed, both saved artifacts were loaded successfully, and the model generated predictions for both classes. These results demonstrate local functionality and reproducibility for the tested cases.
